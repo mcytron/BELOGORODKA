@@ -41,7 +41,7 @@ var OBLASTS={"type":"FeatureCollection","features":[{"type":"Feature","propertie
 var CAT={"Shtetl constellation":{c:"#c0392b",r:7,z:8},"Agricultural Villages":{c:"#d68910",r:5,z:11},"District Capitals":{c:"#2e6da4",r:6,z:8},"Big Cities":{c:"#555",r:6,z:5},"Ports":{c:"#148f9f",r:5,z:4}};
 var NAMES={"Agricultural Villages":"Agricultural villages","Ports":"Emigration ports"};
 var map=L.map('map',{zoomSnap:.5});
-var carto=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png??key=cb1_5pmf_1_8202f11510ffd9374cf002ae',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);
+var carto=L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5pmf_1_8202f11510ffd9374cf002ae',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);
 var osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'});
 var groups={},markers=[],overlays={},bel=POINTS[0];
 Object.keys(CAT).forEach(function(k){groups[k]=L.layerGroup().addTo(map);overlays['<span class="sw" style="background:'+CAT[k].c+'"></span>'+(NAMES[k]||k)]=groups[k]});
